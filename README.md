@@ -10,41 +10,61 @@ All registered rules are enabled by default. New rules will also be enabled by d
 
 ### `env-in-markdown`
 
-Prevents environment-variable dictionaries or assignment blocks from being maintained in Markdown files.
+Reports environment-variable dictionaries or assignment blocks in Markdown fenced code blocks.
 
 - **Canonical source:** `.env.example`
-- **Example violation:**
-
-  ```markdown
-  DATABASE_URL=postgres://localhost/app
-  API_BASE_URL=http://localhost:3000
-  ```
+- **Example violation:** a fenced environment block containing assignments such as `DATABASE_URL=...` and `API_BASE_URL=...`.
 
 Markdown may still explain what variables mean or link to `.env.example`; the rule targets duplicated configuration definitions.
 
 ### `npm-scripts-in-markdown`
 
-Prevents NPM script dictionaries from being duplicated in Markdown files.
+Reports NPM script dictionaries in Markdown fenced code blocks.
 
 - **Canonical source:** `package.json`
-- **Example violation:**
+- **Example violation:** a fenced JSON object containing a `"scripts"` dictionary.
 
-  ```markdown
-  "scripts": {
-    "dev": "vite",
-    "test": "cargo test"
-  }
-  ```
+Markdown may still document how to run a script, but the authoritative script dictionary belongs in `package.json`.
 
-Markdown may still document how to run a script, but the authoritative script definitions belong in `package.json`.
+## Usage
 
-## Scanning
-
-- Markdown scanning is non-recursive by default.
-- Pass `--recursive` to include Markdown files in nested directories:
+Scan the current directory's Markdown files:
 
 ```bash
-cargo run -- --recursive
+cargo run -- .
 ```
 
-The library exposes the same behavior through `ScanOptions` and `markdown_files`.
+Scan nested directories too:
+
+```bash
+cargo run -- --recursive .
+```
+
+Scan a specific directory or Markdown file:
+
+```bash
+cargo run -- examples/valid
+cargo run -- examples/violations/README.md
+```
+
+The command exits with:
+
+- `0` when no violations are found
+- `1` when one or more violations are found
+- `2` when the scan cannot be started, such as an unreadable path
+
+Example violation output:
+
+```text
+examples/violations/README.md:8: env-in-markdown: environment-variable definitions belong in .env.example
+examples/violations/README.md:19: npm-scripts-in-markdown: NPM script dictionaries belong in package.json
+Found 4 violation(s).
+```
+
+## Development
+
+```bash
+cargo test
+cargo fmt -- --check
+cargo clippy --all-targets -- -D warnings
+```
