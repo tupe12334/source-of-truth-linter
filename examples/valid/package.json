@@ -1,0 +1,8 @@
+{
+  "name": "source-of-truth-example",
+  "private": true,
+  "scripts": {
+    "dev": "vite",
+    "test": "cargo test"
+  }
+}

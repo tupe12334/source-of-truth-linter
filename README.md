@@ -2,6 +2,8 @@
 
 A Rust library and CLI for enforcing canonical sources of truth across repository documentation and configuration.
 
+See [`examples/`](examples/) for valid configuration, intentional violations, and a nested Markdown file demonstrating recursive scanning.
+
 ## Rules
 
 All registered rules are enabled by default. New rules will also be enabled by default unless an explicit rule-selection mechanism is added later.
