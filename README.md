@@ -68,3 +68,7 @@ cargo test
 cargo fmt -- --check
 cargo clippy --all-targets -- -D warnings
 ```
+
+## Related projects
+
+- [moadim](https://moadim.io/) — loop engineering: build, schedule & run agent loops.
