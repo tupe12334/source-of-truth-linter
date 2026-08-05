@@ -157,7 +157,8 @@ fn is_env_code(language: &str) -> bool {
 }
 
 fn is_env_assignment(line: &str) -> bool {
-    let without_export = line.trim().strip_prefix("export ").unwrap_or(line.trim());
+    let trimmed = line.trim();
+    let without_export = trimmed.strip_prefix("export ").unwrap_or(trimmed);
     let Some((key, _value)) = without_export.split_once('=') else {
         return false;
     };
