@@ -6,5 +6,8 @@ description = "Enforce canonical sources of truth across repository documentatio
 license = "MIT"
 repository = "https://github.com/tupe12334/source-of-truth-linter"
 
+[lints.clippy]
+or_fun_call = "warn"
+
 [dependencies]
 clap = { version = "4", features = ["derive"] }
