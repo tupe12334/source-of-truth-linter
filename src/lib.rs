@@ -1,6 +1,7 @@
 use std::fmt;
 use std::io;
 use std::path::{Path, PathBuf};
+use walkdir::WalkDir;
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum Rule {
@@ -122,26 +123,20 @@ pub fn scan_markdown(path: &Path, markdown: &str, rules: RuleSelection) -> Vec<F
 }
 
 pub fn markdown_files(root: &Path, recursive: bool) -> io::Result<Vec<PathBuf>> {
-    let mut files = Vec::new();
-    collect_markdown_files(root, recursive, &mut files)?;
-    files.sort();
-    Ok(files)
-}
+    let mut walker = WalkDir::new(root).follow_links(false).min_depth(1);
+    if !recursive {
+        walker = walker.max_depth(1);
+    }
 
-fn collect_markdown_files(
-    directory: &Path,
-    recursive: bool,
-    files: &mut Vec<PathBuf>,
-) -> io::Result<()> {
-    for entry in std::fs::read_dir(directory)? {
-        let path = entry?.path();
-        if path.is_dir() && recursive {
-            collect_markdown_files(&path, true, files)?;
-        } else if path.is_file() && is_markdown(&path) {
-            files.push(path);
+    let mut files = Vec::new();
+    for entry in walker {
+        let entry = entry?;
+        if entry.file_type().is_file() && is_markdown(entry.path()) {
+            files.push(entry.into_path());
         }
     }
-    Ok(())
+    files.sort();
+    Ok(files)
 }
 
 fn is_markdown(path: &Path) -> bool {

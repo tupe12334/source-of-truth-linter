@@ -11,3 +11,4 @@ or_fun_call = "warn"
 
 [dependencies]
 clap = { version = "4", features = ["derive"] }
+walkdir = "2"
