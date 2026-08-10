@@ -17,5 +17,5 @@ This folder demonstrates the repository contracts enforced by `source-of-truth-l
 Run the current scanner against this directory with:
 
 ```bash
-cargo run -- --recursive
+cargo run -- --recursive examples
 ```
