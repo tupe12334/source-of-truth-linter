@@ -80,6 +80,7 @@ pub fn scan(root: &Path, options: ScanOptions) -> io::Result<Vec<Finding>> {
     Ok(findings)
 }
 
+#[must_use]
 pub fn scan_markdown(path: &Path, markdown: &str, rules: RuleSelection) -> Vec<Finding> {
     let mut findings = Vec::new();
     let mut fence: Option<String> = None;
