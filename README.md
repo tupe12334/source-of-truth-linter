@@ -57,6 +57,8 @@ Example violation output:
 
 ```text
 examples/violations/README.md:8: env-in-markdown: environment-variable definitions belong in .env.example
+examples/violations/README.md:9: env-in-markdown: environment-variable definitions belong in .env.example
+examples/violations/README.md:10: env-in-markdown: environment-variable definitions belong in .env.example
 examples/violations/README.md:19: npm-scripts-in-markdown: NPM script dictionaries belong in package.json
 Found 4 violation(s).
 ```
